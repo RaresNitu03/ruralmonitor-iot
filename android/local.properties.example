@@ -1,0 +1,9 @@
+# Copy this file to local.properties (git-ignored) and fill in real values.
+
+# Path to your Android SDK (Android Studio usually writes this for you).
+# sdk.dir=C:\\Users\\you\\AppData\\Local\\Android\\Sdk
+
+# Backend base URL, must end with a trailing slash.
+# - Emulator talking to a backend on the same machine: http://10.0.2.2:8000/
+# - Physical phone via an ngrok tunnel: https://your-tunnel.ngrok-free.dev/
+BASE_URL=http://10.0.2.2:8000/

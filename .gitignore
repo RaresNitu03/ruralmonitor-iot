@@ -1,0 +1,33 @@
+# --- Secrets ---
+.env
+**/secrets.h
+deployment/k8s/postgres-secret.yaml
+
+# --- Not published on GitHub, kept locally ---
+docs/
+
+# --- Python / backend ---
+backend/venv/
+backend/pgdata/
+backend/sensors.db
+__pycache__/
+*.pyc
+
+# --- Android ---
+android/.gradle/
+android/.idea/
+android/.kotlin/
+android/*/build/
+android/build/
+android/*.iml
+android/local.properties
+android/.cxx/
+android/captures/
+
+# --- PlatformIO ---
+firmware/.pio/
+firmware/.vscode/
+
+# --- OS ---
+.DS_Store
+Thumbs.db

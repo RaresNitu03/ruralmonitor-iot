@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: iot-backend
+spec:
+  selector:
+    matchLabels:
+      app: iot-backend
+  template:
+    metadata:
+      labels:
+        app: iot-backend
+    spec:
+      containers:
+      - name: iot-backend
+        image: iot-backend:v9
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8000
+        env:
+        - name: MQTT_BROKER
+          # Mosquitto runs on the host, not in the cluster - set this to an
+          # address the pod can reach, or point it at a Mosquitto Service.
+          value: "REPLACE_WITH_MQTT_BROKER_HOST"
+        - name: DATABASE_URL
+          valueFrom:
+            secretKeyRef:
+              name: postgres-secret
+              key: DATABASE_URL
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: iot-backend-service
+spec:
+  selector:
+    app: iot-backend
+  ports:
+    - protocol: TCP
+      port: 8000
+      targetPort: 8000
+      nodePort: 30000
+  type: NodePort
